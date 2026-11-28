@@ -23,7 +23,7 @@ for t in ny.linspace(0,math.pi,180): # t here means angle Theta <We are creating
 	V4 = V1
 # Pressure Calculation 	
 	P2 = P1*pow(r,y)
-	m = P1*V1/(0.287*300) # mass of air in kg
+	m = P1*V1/(0.287*T1) # mass of air in kg
 	P3 = m*0.287*T3/V3 # 0.287 kJ/kgK is the value of R in PV=mRT 
 	P4 = P3/pow(r,y)	# (V3/V4) = (V2/V1) = (1/r)
 	pc = P1*pow(V1,y)/pow(v,y) # Compression Pressure of different positions of theta as swept volume changes in Compression process
@@ -46,8 +46,8 @@ print('Efficiency = ',E,'%')
 pt.xlabel('Volume in (m^3)')
 pt.ylabel('Pressure in (kPa)')
 pt.plot(V,Pc, label="Compression")
-pt.plot([V2,V3],[P2,P3], label="Constant Heat Addition")
+pt.plot([V2,V3],[P2,P3], label="Constant Volume Heat Addition")
 pt.plot(V,Pe, label="Expansion")
-pt.plot([V1,V4],[P1,P4], label="Constant Heat Addition")
+pt.plot([V1,V4],[P1,P4], label="Constant Volume Heat Rejection")
 pt.legend()
 pt.show()
