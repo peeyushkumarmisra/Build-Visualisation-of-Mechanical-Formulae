@@ -7,7 +7,7 @@ import numpy as np
 f = input('Please Enter the name of file where data is stored \n  (File name here is engine_data.out)  \n')
 print('\nNow, We can choose any Two Parameter From Below list to Construct the Plot between those to Parameters \n(Enter a Number Corresponding to Parameter 1 to 17)')
 lc = 1
-for l in open('engine_data.out'):
+for l in open(f):
 	if lc ==3:
 		p = str.split(l)
 		for c in range(1,len(p)):
@@ -21,7 +21,7 @@ U = []
 X = []
 Y = []
 lc = 1
-for l in open('engine_data.out'):
+for l in open(f):
 	if '#' not in l:
 		X.append(float(l.split()[x-1]))
 		Y.append(float(l.split()[y-1]))
@@ -44,4 +44,4 @@ plt.xlabel(P[x-1] + U[x-1])
 plt.ylabel(P[y-1] + U[y-1])
 plt.title(P[y-1] + '  vs  ' + P[x-1])
 plt.savefig(filename)
-plt.sho
+plt.show()
