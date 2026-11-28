@@ -7,7 +7,7 @@ import random # Here we imported random libaray so that every time we run the pr
 
 #Taking input
 Cd = random.randrange(0, 999) #Cd is Range of Coefficient of drag
-V = random.randrange(0,295) #V is Range of Velocity of bicycle (m/s) ->  {295m/s is the highest speed recorded for bicycle}
+V = random.randrange(0,83) #V is the velocity of the bicycle (m/s) -> {the paced bicycle speed record is about 296 km/h, i.e. about 82 m/s}
 rho = 1.1849 # Density of the fluid hitting the area in (kg/m^3) -> {As our climate is little hotter although Pressure is 1 atm only}
 Force1 = [] #Drag Force Calculated in (kgm/s^2)
 Force2 = [] #Drag Force Calculated in (kgm/s^2)
@@ -27,7 +27,7 @@ pt.title("Drag Force vs Coefficient of drag Velocity")
 pt.savefig('Cd')
 pt.show()
 
-for v in range(0,295): # Velocity of bicycle (m/s) values are put in for loop 
+for v in range(0,83): # Velocity of bicycle (m/s) values are put in for loop 
 	F = 0.5*Cd*A*rho*v*v/1000
 	Force2.append(F)
 	print(v,'-',F, 'Coefficient of drag =',Cd)
