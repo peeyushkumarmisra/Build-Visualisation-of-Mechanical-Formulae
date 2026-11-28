@@ -13,10 +13,10 @@ def robo (ts1,te1,tn1,ts2,te2,tn2): # defining a fuction so that repeatation can
 		for T2 in t2: # for every value of theta 2 in loop with loop of theta 1	
 			x1 = l1*math.cos(T1) # calculation for link 1
 			y1 = l1*math.sin(T1)
-			if ts1 != 0 and te1 == 0 and tn1 != 1: # soecifying positing of link 2 and at different postion of link 1
+			if ts1 != 0 and te1 == 0 and tn2 != 1: # link 1 sweeps and link 2 sweeps too
 				x2 = x1 + l2*math.cos(T2) # Calculation for link 2
 				y2 = y1 + l2*math.sin(T2)
-			elif ts1 != 0 and te1 == 0 and tn1 != 1:
+			elif ts1 != 0 and te1 == 0 and tn2 == 1: # link 1 sweeps, link 2 held perpendicular
 				x2 = x1 - l2*math.cos(T1 + math.pi/2)
 				y2 = y1 - l2*math.sin(T1 + math.pi/2)
 			elif ts1 == 0 and te1 != 0 and tn1 == 1:
